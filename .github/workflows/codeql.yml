@@ -30,7 +30,7 @@ jobs:
             java-version: '17'
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     # Set up JDK for building the Android/Kotlin project
     - name: Set up JDK ${{ matrix.java-version }}
