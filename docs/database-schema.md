@@ -2,7 +2,9 @@
 
 ## Overview
 
-The Android Fourteeners app uses SQLite for local data persistence. The database stores summit attempts, user achievements, and climbing history.
+The app stores summits in a local SQLite file named `summit_register`. Room (`AppDatabase`, version 2) is what `SummitRepository` opens. Databases created by the old `RegisterHelper` are version 1 and use the same `register` table. `AppDatabase.MIGRATION_1_2` keeps those rows. A `summit` value of 1 counts toward the 53. A value of 0 is an attempt and does not.
+
+The version-1 table was created by the original SQLite helper. New writes from the screens go through Room.
 
 ## Database Structure
 
@@ -104,13 +106,13 @@ Example: `"40.254902;-105.615738;10"`
 ```mermaid
 graph TD
     subgraph "Data Flow"
-        A[User Input] --> B[RegisterEntry Object]
-        B --> C[ContentValues]
-        C --> D[SQLiteDatabase.insert]
+        A[User Input] --> B[ViewModel]
+        B --> C[SummitRepository.save]
+        C --> D[Room insert]
         D --> E[Register Table]
 
-        F[Register Table] --> G[Cursor]
-        G --> H[RegisterEntry Object]
+        F[Register Table] --> G[SummitRepository.records]
+        G --> H[ViewModel state]
         H --> I[UI Display]
     end
 ```
@@ -202,41 +204,37 @@ graph TD
 ```mermaid
 sequenceDiagram
     participant User
-    participant Activity
-    participant RegisterEntry
-    participant RegisterHelper
-    participant SQLiteDatabase
+    participant Fragment
+    participant ViewModel
+    participant SummitRepository
+    participant Room
 
-    User->>Activity: Submit summit data
-    Activity->>RegisterEntry: Create new entry
-    RegisterEntry->>RegisterEntry: Validate data
-    RegisterEntry->>RegisterHelper: Get writable database
-    RegisterHelper->>SQLiteDatabase: getWritableDatabase()
-    RegisterEntry->>SQLiteDatabase: insert(TABLE_NAME, values)
-    SQLiteDatabase-->>RegisterEntry: Row ID
-    RegisterEntry-->>Activity: Success/Failure
-    Activity-->>User: Show confirmation
+    User->>Fragment: Submit summit data
+    Fragment->>ViewModel: save(draft)
+    ViewModel->>ViewModel: Require peak and date
+    ViewModel->>SummitRepository: save(draft)
+    SummitRepository->>Room: insert(register)
+    Room-->>SummitRepository: Row ID
+    SummitRepository-->>ViewModel: Success or failure
+    ViewModel-->>Fragment: Saved effect
+    Fragment-->>User: Show confirmation
 ```
 
 ### Read Operation Flow
 
 ```mermaid
 sequenceDiagram
-    participant Activity
-    participant Register
-    participant RegisterHelper
-    participant SQLiteDatabase
-    participant Cursor
+    participant Fragment
+    participant ViewModel
+    participant SummitRepository
+    participant Room
 
-    Activity->>Register: getTotalUniqueSummits()
-    Register->>RegisterHelper: Get readable database
-    RegisterHelper->>SQLiteDatabase: getReadableDatabase()
-    Register->>SQLiteDatabase: query(distinct, table, columns...)
-    SQLiteDatabase-->>Cursor: Result set
-    Register->>Cursor: getCount()
-    Cursor-->>Register: Count value
-    Register->>Cursor: close()
-    Register-->>Activity: Return count
+    Fragment->>ViewModel: refresh()
+    ViewModel->>SummitRepository: progress()
+    SummitRepository->>Room: count rows where summit = 1
+    Room-->>SummitRepository: Count
+    SummitRepository-->>ViewModel: Progress
+    ViewModel-->>Fragment: State
 ```
 
 ## Data Migration Strategy
@@ -244,26 +242,24 @@ sequenceDiagram
 ```mermaid
 graph TD
     subgraph "Version Migration"
-        V1[Version 1<br/>Initial schema] --> V2[Version 2<br/>Future: Add weather]
-        V2 --> V3[Version 3<br/>Future: Add routes]
+        V1[Version 1<br/>Original SQLite table] --> V2[Version 2<br/>Room identity, same columns]
 
-        V1 -.->|onUpgrade| M1[Migration 1→2]
-        V2 -.->|onUpgrade| M2[Migration 2→3]
+        V1 -.->|onUpgrade| M1[Migration 1 to 2]
     end
 ```
 
 ### Future Schema Additions (Proposed)
 
 ```sql
--- Version 2: Add weather tracking
+-- Proposed later: weather tracking
 ALTER TABLE register ADD COLUMN weather_conditions TEXT;
 ALTER TABLE register ADD COLUMN temperature INTEGER;
 
--- Version 3: Add route information
+-- Proposed later: route information
 ALTER TABLE register ADD COLUMN route_name TEXT;
 ALTER TABLE register ADD COLUMN difficulty TEXT;
 
--- Version 4: Add social features
+-- Proposed later: social features
 CREATE TABLE friends (
     _id INTEGER PRIMARY KEY AUTOINCREMENT,
     friend_name TEXT,

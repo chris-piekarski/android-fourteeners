@@ -39,6 +39,9 @@ class DeviceLocation(private val context: Context) {
     private var lastNetworkLocation: Location? = null
     private var lastLocation: Location? = null
     private var locationType: LocationType? = null
+
+    /** Called on the location thread after a fix is stored. */
+    var onUpdate: (() -> Unit)? = null
     private var looper: Looper? = null
     private var handlerThread: HandlerThread? = null
     
@@ -79,6 +82,7 @@ class DeviceLocation(private val context: Context) {
                     
                     lastLocation = location
                 }
+                onUpdate?.invoke()
             }
 
             override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
@@ -143,7 +147,11 @@ class DeviceLocation(private val context: Context) {
      * Call to prevent thread leaks.
      */
     fun stopUpdates() {
-        locationManager.removeUpdates(locationListener)
+        try {
+            locationManager.removeUpdates(locationListener)
+        } catch (e: SecurityException) {
+            SRLOG.w(TAG, "removeUpdates: $e")
+        }
         handlerThread?.looper?.quitSafely()
         handlerThread = null
         looper = null

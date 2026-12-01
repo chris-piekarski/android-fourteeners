@@ -118,15 +118,15 @@ When making changes to the codebase:
 
 ### Codebase Overview
 - **Languages**: Kotlin (primary), XML (resources)
-- **Architecture**: Layered with Activities, Services, and Data layers
-- **Database**: SQLite with helper classes
-- **Patterns**: Singleton, Adapter, Observer, Repository
+- **Architecture**: ViewModels, `SummitRepository`, `PeakCatalog`
+- **Database**: Room over the `register` table in `summit_register`
+- **Patterns**: Repository, ViewModel, catalog loaded from XML
 
 ### App Capabilities
 - **Mountains Tracked**: 53 official + 5 unofficial fourteeners
 - **Data Points**: 14 fields per summit entry
 - **Location Services**: GPS, Network, and Passive providers
-- **Storage**: Local SQLite + Internal file storage for photos
+- **Storage**: Local Room database. The proof column is unused until a photo is attached
 
 ## 🚀 Quick Start Guides
 

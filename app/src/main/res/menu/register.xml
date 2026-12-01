@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@+id/leave_no_trace"
+    <item
+        android:id="@+id/settingsFragment"
+        android:title="@string/pref_title_settings"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/leaveNoTraceFragment"
         android:title="@string/leave_no_trace"
-        app:showAsAction="collapseActionView"/>
-    <item android:id="@+id/settings"
-          android:title="@string/pref_title_settings"
-          app:showAsAction="collapseActionView"/>
-    <item android:id="@+id/help"
-          android:title="@string/help"
-          app:showAsAction="collapseActionView" />
-    <item android:id="@+id/license"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/aboutFragment"
         android:title="@string/license"
-        app:showAsAction="collapseActionView"/>
+        app:showAsAction="never" />
 </menu>

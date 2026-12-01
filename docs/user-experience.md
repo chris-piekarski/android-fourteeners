@@ -1,6 +1,6 @@
 # User Experience Documentation
 
-The flows below are the intended product. Several of them are not wired up: Add Peak does not save, Hike does not record a summit, and Help has no layout. For the screens as they are, and for the frames to design against, use [Screen wireframes](wireframes.md).
+The app uses the wireframe navigation: a bottom bar for Home, Hike, and Register, with Settings, Leave No Trace, and About in the overflow menu. Help is not a screen. The diagrams below are the journey. Layout details are in [wireframes.md](wireframes.md).
 
 ## Navigation Flow
 

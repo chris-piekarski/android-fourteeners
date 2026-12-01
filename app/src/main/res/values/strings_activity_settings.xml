@@ -13,10 +13,10 @@
     <!-- ICE -->
     <string name="pref_header_ice">Emergency Contact</string>
 	<string name="pref_title_ice_name">Contact name</string>
-	<string name="pref_default_ice_name">Jimmy Hoffa</string>
+    <string name="pref_default_ice_name"></string>
 	<string name="pref_title_ice_email">Email</string>
-	<string name="pref_default_ice_email">jimmy@hoffa.com</string>
+	<string name="pref_default_ice_email"></string>
 	<string name="pref_title_ice_number">Phone number</string>
-	<string name="pref_default_ice_number">303-555-5555</string>
+	<string name="pref_default_ice_number"></string>
 
 </resources>

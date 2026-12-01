@@ -82,7 +82,7 @@ uninstall: ## Uninstall app from connected device
 	@echo "✅ App uninstalled"
 
 run: install ## Install and launch the app
-	$(ADB) shell am start -n $(PACKAGE_NAME)/.activities.HomeActivity
+	$(ADB) shell am start -n $(PACKAGE_NAME)/.MainActivity
 	@echo "✅ App launched"
 
 # ============= Code Quality =============

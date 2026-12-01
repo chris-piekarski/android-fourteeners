@@ -7,7 +7,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-Mountaineer%20Style-orange)](CODE_OF_CONDUCT.md)
 
-A modern Android application for tracking summit attempts on Colorado's fourteeners (peaks above 14,000 feet), written in Kotlin and targeting Android API 33.
+A modern Android application for tracking summit attempts on Colorado's fourteeners (peaks above 14,000 feet), written in Kotlin and targeting Android API 36.
 
 > **On Fourteeners**
 >
@@ -23,17 +23,16 @@ A modern Android application for tracking summit attempts on Colorado's fourteen
 
 - Summit register for tracking your fourteener climbs
 - GPS-based nearby peak detection
-- Photo proof upload capability
 - Progress tracking (X/53 fourteeners completed)
 - Leave No Trace principles information
 
 ## Technical Details
 
-- **Language**: Kotlin (migrated from Java)
-- **Target SDK**: Android API 33 (Android 13)
+- **Language**: Kotlin
+- **Target SDK**: Android API 36 (Android 16)
 - **Minimum SDK**: Android API 21 (Android 5.0)
-- **Build System**: Gradle 7.6 with Android Gradle Plugin 7.4.2
-- **Architecture**: SQLite database for local storage, AndroidX libraries
+- **Build System**: Gradle 8.13 with Android Gradle Plugin 8.13.2
+- **Architecture**: ViewModels over a Room-backed `SummitRepository` and a `PeakCatalog` loaded from XML
 
 ## Building
 
@@ -49,9 +48,9 @@ A modern Android application for tracking summit attempts on Colorado's fourteen
 
 This project has been modernized from the original Java codebase:
 - Converted from Java to Kotlin
-- Updated from Android API 19 to API 33
+- Targets Android API 36
 - Migrated from legacy support libraries to AndroidX
-- Updated build tools and dependencies
+- Summit reads and writes go through Room and ViewModels. See [docs/architecture.md](docs/architecture.md)
 
 ## Contributing
 

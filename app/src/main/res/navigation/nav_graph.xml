@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.cpiekarski.fourteeners.ui.home.HomeFragment"
+        android:label="@string/app_name" />
+    <fragment
+        android:id="@+id/hikeFragment"
+        android:name="com.cpiekarski.fourteeners.ui.hike.HikeFragment"
+        android:label="@string/nav_hike" />
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.cpiekarski.fourteeners.ui.register.RegisterFragment"
+        android:label="@string/nav_register" />
+    <fragment
+        android:id="@+id/addSummitFragment"
+        android:name="com.cpiekarski.fourteeners.ui.add.AddSummitFragment"
+        android:label="@string/log_past_summit" />
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.cpiekarski.fourteeners.ui.detail.DetailFragment"
+        android:label="@string/nav_register">
+        <argument
+            android:name="recordId"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.cpiekarski.fourteeners.ui.settings.SettingsFragment"
+        android:label="@string/pref_title_settings" />
+    <fragment
+        android:id="@+id/leaveNoTraceFragment"
+        android:name="com.cpiekarski.fourteeners.ui.info.LeaveNoTraceFragment"
+        android:label="@string/leave_no_trace" />
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.cpiekarski.fourteeners.ui.info.AboutFragment"
+        android:label="@string/license" />
+</navigation>

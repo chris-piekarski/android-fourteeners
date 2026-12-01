@@ -190,7 +190,7 @@ Closes #123
 fix(database): prevent SQL injection in summit queries
 
 Use parameterized queries for all user input in
-RegisterEntry class.
+SummitRepository.
 
 Fixes #456
 ```

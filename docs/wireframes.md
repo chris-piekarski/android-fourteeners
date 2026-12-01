@@ -1,12 +1,12 @@
 # Screen wireframes
 
-Design source for the next version of Summit Register. The class diagrams in [class-diagrams.md](class-diagrams.md) and the flows in [user-experience.md](user-experience.md) describe a finished hike logger. The activities on disk do not. Use this file for layout. Use the other two for the data model and the system shape.
+These frames are what the app shows. Home, Hike, and Register are bottom-bar destinations in `MainActivity`. Class relationships are in [class-diagrams.md](class-diagrams.md).
 
 Checked against the code on 1 Dec 2026.
 
 ## How to read the frames
 
-Each screen has an **as-built** note and a **target** frame. As-built is what a phone shows from `app/src/main/res/layout` today. Target is what to design and implement. Frames are 360dp-wide phones, portrait. The manifest locks every activity to portrait, so do not design a landscape layout until that lock is a deliberate choice.
+Each screen has a historical **as-built** note from before this redesign and the **target** frame, which is what the app implements. Frames are 360dp-wide phones, portrait. `MainActivity` stays portrait.
 
 ## Layout system
 
@@ -332,15 +332,16 @@ Empty defaults, not fictional people. Emergency contact is local only. Say that 
 
 | Screen | Layout | Code |
 | --- | --- | --- |
-| Home | `res/layout/activity_home.xml` | `activities/HomeActivity.kt` |
-| Hike | `res/layout/activity_hike.xml`, `hike_list_view.xml` | `activities/HikeActivity.kt`, `utils/DeviceLocation.kt` |
-| Log a past summit | `res/layout/activity_add_bag.xml` | `activities/AddBagActivity.kt` |
-| Register | `res/layout/activity_register.xml`, `history_list_view.xml` | `activities/RegisterActivity.kt` |
-| Settings | `res/xml/pref_general.xml`, `pref_ice.xml` | `activities/SettingsActivity.kt` |
-| Leave No Trace | `res/layout/activity_leave_no_trace.xml` | `activities/LeaveNoTraceActivity.kt` |
-| About | `res/layout/activity_license.xml` | `activities/LicenseActivity.kt` |
-| Catalog | `res/xml/mountain_data.xml` | `utils/Mountains.kt` |
-| Rows |  | `register/RegisterEntry.kt`, `register/Register.kt` |
+| Home | `res/layout/fragment_home.xml` | `ui/home/HomeFragment.kt` |
+| Hike | `res/layout/fragment_hike.xml`, `item_peak.xml` | `ui/hike/HikeFragment.kt` |
+| Log a past summit | `res/layout/fragment_add.xml` | `ui/add/AddSummitFragment.kt` |
+| Register | `res/layout/fragment_register.xml`, `item_register.xml` | `ui/register/RegisterFragment.kt` |
+| Entry detail | `res/layout/fragment_detail.xml` | `ui/detail/DetailFragment.kt` |
+| Settings | `res/xml/pref_settings.xml` | `ui/settings/SettingsFragment.kt` |
+| Leave No Trace | `res/layout/fragment_text_page.xml` | `ui/info/LeaveNoTraceFragment.kt` |
+| About | `res/layout/fragment_text_page.xml` | `ui/info/AboutFragment.kt` |
+| Catalog | `res/xml/mountain_data.xml` | `data/PeakCatalog.kt` |
+| Rows |  | `data/SummitRepository.kt` |
 
 ## Do not carry forward
 

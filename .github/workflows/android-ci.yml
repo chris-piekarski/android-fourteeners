@@ -108,13 +108,13 @@ jobs:
         path: |
           ~/.android/avd/*
           ~/.android/adb*
-        key: avd-api-29-default-macos-13
+        key: avd-api-36-google-apis-macos-13
 
     - name: Create AVD and run tests
       uses: reactivecircus/android-emulator-runner@v2
       with:
-        api-level: 29
-        target: default
+        api-level: 36
+        target: google_apis
         arch: x86_64
         ram-size: 2048
         heap-size: 256
@@ -135,7 +135,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports-api-29
+        name: test-reports-api-36
         path: |
           app/build/reports/androidTests/
           app/build/outputs/androidTest-results/
