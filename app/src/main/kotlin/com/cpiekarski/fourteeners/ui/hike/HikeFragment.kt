@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
@@ -18,6 +17,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.cpiekarski.fourteeners.R
 import com.cpiekarski.fourteeners.SummitRegister
+import com.cpiekarski.fourteeners.databinding.FragmentHikeBinding
+import com.cpiekarski.fourteeners.databinding.ItemPeakBinding
+import com.cpiekarski.fourteeners.databinding.SheetSummitBinding
 import com.cpiekarski.fourteeners.ui.SummitDates
 import com.cpiekarski.fourteeners.ui.SummitViewModelFactory
 import com.cpiekarski.fourteeners.utils.Mountain
@@ -25,7 +27,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-class HikeFragment : Fragment(R.layout.fragment_hike) {
+class HikeFragment : Fragment() {
+    private var _binding: FragmentHikeBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: HikeViewModel by viewModels {
         SummitViewModelFactory(requireActivity().application as SummitRegister)
     }
@@ -35,14 +39,14 @@ class HikeFragment : Fragment(R.layout.fragment_hike) {
         viewModel.onScreenVisible()
     }
 
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentHikeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val title = view.findViewById<TextView>(R.id.hike_title)
-        val body = view.findViewById<TextView>(R.id.hike_body)
-        val turnOn = view.findViewById<View>(R.id.turn_on_location)
-        val list = view.findViewById<RecyclerView>(R.id.peak_list)
-        val chooseAll = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.choose_all)
-        list.layoutManager = LinearLayoutManager(requireContext())
-        turnOn.setOnClickListener {
+        binding.peakList.layoutManager = LinearLayoutManager(requireContext())
+        binding.turnOnLocation.setOnClickListener {
             locationPermission.launch(
                 arrayOf(
                     Manifest.permission.ACCESS_FINE_LOCATION,
@@ -50,11 +54,12 @@ class HikeFragment : Fragment(R.layout.fragment_hike) {
                 )
             )
         }
-        chooseAll.setOnClickListener { viewModel.toggleCatalog() }
+        binding.chooseAll.setOnClickListener { viewModel.toggleCatalog() }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
-                    render(state, title, body, turnOn, list, chooseAll)
+                    if (_binding == null) return@collect
+                    render(state)
                 }
             }
         }
@@ -82,61 +87,59 @@ class HikeFragment : Fragment(R.layout.fragment_hike) {
         viewModel.onScreenVisible()
     }
 
-    private fun render(
-        state: HikeViewModel.State,
-        title: TextView,
-        body: TextView,
-        turnOn: View,
-        list: RecyclerView,
-        chooseAll: com.google.android.material.button.MaterialButton
-    ) {
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
+    }
+
+    private fun render(state: HikeViewModel.State) {
         when (state.header) {
             HikeViewModel.Header.NEAREST -> {
-                title.setText(R.string.near_you)
-                body.setText(R.string.using_your_location)
-                turnOn.visibility = View.GONE
+                binding.hikeTitle.setText(R.string.near_you)
+                binding.hikeBody.setText(R.string.using_your_location)
+                binding.turnOnLocation.visibility = View.GONE
             }
             HikeViewModel.Header.NO_PERMISSION -> {
-                title.setText(R.string.location_off_title)
-                body.setText(R.string.location_off_body)
-                turnOn.visibility = View.VISIBLE
+                binding.hikeTitle.setText(R.string.location_off_title)
+                binding.hikeBody.setText(R.string.location_off_body)
+                binding.turnOnLocation.visibility = View.VISIBLE
             }
             HikeViewModel.Header.NO_FIX -> {
-                title.setText(R.string.no_fix_title)
-                body.setText(R.string.no_fix_body)
-                turnOn.visibility = View.GONE
+                binding.hikeTitle.setText(R.string.no_fix_title)
+                binding.hikeBody.setText(R.string.no_fix_body)
+                binding.turnOnLocation.visibility = View.GONE
             }
             HikeViewModel.Header.ALL -> {
-                title.setText(R.string.pick_all_mountains)
-                body.text = ""
-                turnOn.visibility = View.GONE
+                binding.hikeTitle.setText(R.string.pick_all_mountains)
+                binding.hikeBody.text = ""
+                binding.turnOnLocation.visibility = View.GONE
             }
         }
-        chooseAll.setText(
+        binding.chooseAll.setText(
             if (state.showingAll) R.string.show_nearest else R.string.choose_from_all
         )
-        list.adapter = PeakAdapter(state.peaks) { showSheet(it.mountain) }
+        binding.peakList.adapter = PeakAdapter(state.peaks) { showSheet(it.mountain) }
     }
 
     private fun showSheet(mountain: Mountain) {
         val dialog = BottomSheetDialog(requireContext())
-        val sheet = layoutInflater.inflate(R.layout.sheet_summit, null)
-        sheet.findViewById<TextView>(R.id.sheet_title).text = mountain.getName()
-        sheet.findViewById<TextView>(R.id.sheet_detail).text = getString(
+        val sheet = SheetSummitBinding.inflate(layoutInflater)
+        sheet.sheetTitle.text = mountain.getName()
+        sheet.sheetDetail.text = getString(
             R.string.peak_meta,
             mountain.getRange(),
             SummitDates.feet(mountain.getElevation())
         )
-        sheet.findViewById<View>(R.id.sheet_summited).setOnClickListener {
+        sheet.sheetSummited.setOnClickListener {
             viewModel.save(mountain, true)
             dialog.dismiss()
         }
-        sheet.findViewById<View>(R.id.sheet_attempted).setOnClickListener {
+        sheet.sheetAttempted.setOnClickListener {
             viewModel.save(mountain, false)
             dialog.dismiss()
         }
-        sheet.findViewById<View>(R.id.sheet_cancel).setOnClickListener { dialog.dismiss() }
-        dialog.setContentView(sheet)
+        sheet.sheetCancel.setOnClickListener { dialog.dismiss() }
+        dialog.setContentView(sheet.root)
         dialog.show()
     }
 
@@ -145,33 +148,29 @@ class HikeFragment : Fragment(R.layout.fragment_hike) {
         private val onClick: (HikeViewModel.ListedPeak) -> Unit
     ) : RecyclerView.Adapter<PeakAdapter.Holder>() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_peak, parent, false)
-            return Holder(view)
+            val binding = ItemPeakBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            return Holder(binding)
         }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val item = peaks[position]
-            holder.name.text = item.mountain.getName()
-            holder.meta.text = holder.itemView.context.getString(
+            holder.binding.peakName.text = item.mountain.getName()
+            holder.binding.peakMeta.text = holder.binding.root.context.getString(
                 R.string.peak_meta,
                 item.mountain.getRange(),
                 SummitDates.feet(item.mountain.getElevation())
             )
             val miles = item.miles
-            if (miles == null) {
-                holder.miles.text = ""
+            holder.binding.peakMiles.text = if (miles == null) {
+                ""
             } else {
-                holder.miles.text = String.format(Locale.US, "%.1f mi", miles)
+                String.format(Locale.US, "%.1f mi", miles)
             }
-            holder.itemView.setOnClickListener { onClick(item) }
+            holder.binding.root.setOnClickListener { onClick(item) }
         }
 
         override fun getItemCount(): Int = peaks.size
 
-        class Holder(view: View) : RecyclerView.ViewHolder(view) {
-            val name: TextView = view.findViewById(R.id.peak_name)
-            val meta: TextView = view.findViewById(R.id.peak_meta)
-            val miles: TextView = view.findViewById(R.id.peak_miles)
-        }
+        class Holder(val binding: ItemPeakBinding) : RecyclerView.ViewHolder(binding.root)
     }
 }

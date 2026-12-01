@@ -54,6 +54,6 @@ graph TB
 
 A summit flag of 1 counts toward the 53. An attempt is stored with flag 0 and does not. Add requires a peak and a date before it calls `save`. A chosen photo is copied into app storage and saved as `proof`. Hike asks for location and, without a fix, shows the catalog A to Z instead of calling that list the nearest peaks.
 
-`Mountains` is a test wrapper around `PeakCatalog`. Screens use the catalog from the app container. Home reads the settings user name from preferences when it resumes.
+Screens use `PeakCatalog` from the app container. Home reads the settings user name from preferences when it resumes.
 
 The build targets Android API 36 with Gradle 8.13, Android Gradle Plugin 8.13.2, and Kotlin 2.2.21. Screen layout is in [wireframes.md](wireframes.md). The table is described in [database-schema.md](database-schema.md).

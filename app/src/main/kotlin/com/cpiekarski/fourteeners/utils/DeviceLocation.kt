@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.os.Bundle
+import android.os.Build
 import android.os.HandlerThread
 import android.os.Looper
 import androidx.core.app.ActivityCompat
@@ -73,7 +73,7 @@ class DeviceLocation(private val context: Context) {
                             locationType = LocationType.NETWORK
                         }
                         else -> {
-                            if (location.isFromMockProvider) {
+                            if (location.isReportedMock()) {
                                 lastMockLocation = location
                                 locationType = LocationType.MOCK
                             }
@@ -83,10 +83,6 @@ class DeviceLocation(private val context: Context) {
                     lastLocation = location
                 }
                 onUpdate?.invoke()
-            }
-
-            override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
-                SRLOG.v(TAG, "Status Changed $provider")
             }
 
             override fun onProviderEnabled(provider: String) {
@@ -165,49 +161,13 @@ class DeviceLocation(private val context: Context) {
             null
         }
     }
-    
-    /**
-     * Get the nearest mountains to the current location
-     * @param howMany maximum number of mountains to return
-     * @return ArrayList of nearest mountains, sorted by distance
-     */
-    fun getNearestMountains(howMany: Int): ArrayList<Mountain> {
-        val mountains = Mountains.getInstance(context)
-        val allPeakNames = mountains.getAllPeakNames()
-        val nearestMountains = ArrayList<Mountain>()
-        
-        val currentLocation = getLastUpdateLocation() ?: getLastPassiveLocation()
-        
-        if (currentLocation == null) {
-            // If no location available, return first few mountains as fallback
-            for (i in 0 until minOf(howMany, allPeakNames.size)) {
-                mountains.getMountain(allPeakNames[i])?.let { nearestMountains.add(it) }
-            }
-            return nearestMountains
-        }
-        
-        // Calculate distances and sort
-        val mountainDistances = mutableListOf<Pair<Mountain, Float>>()
-        
-        for (peakName in allPeakNames) {
-            val mountain = mountains.getMountain(peakName)
-            if (mountain != null) {
-                val mountainLocation = Location("").apply {
-                    latitude = mountain.getLatitude()
-                    longitude = mountain.getLongitude()
-                }
-                val distance = currentLocation.distanceTo(mountainLocation)
-                mountainDistances.add(Pair(mountain, distance))
-            }
-        }
-        
-        // Sort by distance and take the nearest ones
-        mountainDistances.sortBy { it.second }
-        
-        for (i in 0 until minOf(howMany, mountainDistances.size)) {
-            nearestMountains.add(mountainDistances[i].first)
-        }
-        
-        return nearestMountains
+}
+
+private fun Location.isReportedMock(): Boolean {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        isMock
+    } else {
+        @Suppress("DEPRECATION")
+        isFromMockProvider
     }
 }

@@ -3,7 +3,6 @@ package com.cpiekarski.fourteeners.utils
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
-import android.os.Bundle
 import com.cpiekarski.fourteeners.SummitRegister
 import org.junit.Assert.*
 import org.junit.After
@@ -20,25 +19,12 @@ import org.robolectric.shadows.ShadowApplication
 class DeviceLocationRoboTest {
 
     companion object {
-        private val instanceField = Mountains::class.java.getDeclaredField("INSTANCE")
-            .apply { isAccessible = true }
         private val listenerField = DeviceLocation::class.java.getDeclaredField("locationListener")
             .apply { isAccessible = true }
-
-        fun resetMountains() {
-            instanceField.set(null, null)
-        }
 
         fun invokeOnLocationChanged(listener: Any, location: Location) {
             val method = listener::class.java.getDeclaredMethod("onLocationChanged", Location::class.java)
             method.invoke(listener, location)
-        }
-
-        fun invokeOnStatusChanged(listener: Any, provider: String, status: Int, extras: Bundle) {
-            val method = listener::class.java.getDeclaredMethod(
-                "onStatusChanged", String::class.java, Int::class.javaPrimitiveType, Bundle::class.java
-            )
-            method.invoke(listener, provider, status, extras)
         }
 
         fun invokeOnProviderEnabled(listener: Any, provider: String) {
@@ -61,7 +47,6 @@ class DeviceLocationRoboTest {
 
     @Before
     fun setUp() {
-        resetMountains()
         ShadowApplication.getInstance().grantPermissions(
             android.Manifest.permission.ACCESS_FINE_LOCATION,
             android.Manifest.permission.ACCESS_COARSE_LOCATION
@@ -131,42 +116,6 @@ class DeviceLocationRoboTest {
     }
 
     @Test
-    fun `getNearestMountains with GPS location near Elbert returns Elbert first`() {
-        deviceLocation.getGPSUpdates()
-
-        val loc = Location(LocationManager.GPS_PROVIDER).apply {
-            latitude = 39.11807
-            longitude = -106.445417
-        }
-
-        val listener = getLocationListener(deviceLocation)
-        invokeOnLocationChanged(listener, loc)
-
-        val nearest = deviceLocation.getNearestMountains(5)
-        assertEquals("Mt. Elbert", nearest[0].getName())
-        assertEquals(5, nearest.size)
-    }
-
-    @Test
-    fun `getNearestMountains returns fallback when no location available`() {
-        val nearest = deviceLocation.getNearestMountains(5)
-        assertEquals(5, nearest.size)
-        assertTrue(nearest[0].getName().isNotBlank())
-    }
-
-    @Test
-    fun `getNearestMountains returns fewer when howMany exceeds total`() {
-        val nearest = deviceLocation.getNearestMountains(100)
-        assertEquals(53, nearest.size)
-    }
-
-    @Test
-    fun `getNearestMountains returns empty list when howMany is 0`() {
-        val nearest = deviceLocation.getNearestMountains(0)
-        assertTrue(nearest.isEmpty())
-    }
-
-    @Test
     fun `NETWORK_PROVIDER update sets location type to NETWORK`() {
         deviceLocation.getNetworkUpdates()
 
@@ -231,18 +180,6 @@ class DeviceLocationRoboTest {
         // stopUpdates should not throw
         // Subsequent calls should be safe (idempotent)
         deviceLocation.stopUpdates()
-    }
-
-    @Test
-    fun `onStatusChanged callback is invoked via reflection`() {
-        deviceLocation.getGPSUpdates()
-
-        val listener = getLocationListener(deviceLocation)
-        val extras = Bundle()
-        extras.putString("testKey", "testValue")
-
-        // Should not throw - just logs via SRLOG
-        invokeOnStatusChanged(listener, LocationManager.GPS_PROVIDER, 2, extras)
     }
 
     @Test

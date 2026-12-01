@@ -11,19 +11,17 @@ graph TD
     A[App Launch] --> B[Home Screen]
     B --> C{User Choice}
 
-    C -->|Bag New Peak| D[Hike Activity]
-    C -->|Add Old Peak| E[Add Bag Activity]
-    C -->|View Register| F[Register Activity]
-    C -->|Menu| G[Options Menu]
+    C -->|Start a hike| D[Hike]
+    C -->|Log a past summit| E[Add]
+    C -->|Register tab| F[Register]
+    C -->|Menu| G[Overflow menu]
 
     G --> H[Settings]
-    G --> I[Help]
-    G --> J[License]
+    G --> J[About]
     G --> K[Leave No Trace]
 
-    D --> L[Select Mountain]
-    L --> M[Track Hike]
-    M --> N[Complete Summit]
+    D --> L[Select a peak]
+    L --> N[Summited or attempted]
     N --> B
 
     E --> O[Fill Form]
@@ -50,8 +48,8 @@ graph TD
 
 ## Screen Features
 
-### 1. Home Screen (HomeActivity)
-Main dashboard displaying user progress and navigation options.
+### 1. Home
+Progress out of 53, the last summit, and the two actions that are not already on the bottom bar.
 
 ```mermaid
 graph LR
@@ -64,42 +62,39 @@ graph LR
         B --> B2[Total Summit Count]
         B --> B3[Last Summit Name]
 
-        C --> C1[Bag New Peak]
-        C --> C2[Add Old Peak]
-        C --> C3[View Register]
+        C --> C1[Start a hike]
+        C --> C2[Log a past summit]
     end
 ```
 
 **Key Features:**
 - Visual progress tracking (0-53 fourteeners)
 - Quick stats at a glance
-- Three main action buttons
-- Options menu access
+- Start a hike, and log a past summit
+- Overflow menu for Settings, Leave No Trace, and About
 
-### 2. Hike Activity
-For tracking a current hike with GPS assistance.
+### 2. Hike
+A peak list. With a location fix it leads with the nearest peaks. Without one it lists all 53 by range.
 
 ```mermaid
 graph TD
-    subgraph "Hike Activity Flow"
-        A[GPS Location] --> B[Calculate Nearest Peaks]
-        B --> C[Display List]
-        C --> D{User Selection}
-        D -->|Auto Select| E[Nearest Peak]
-        D -->|Manual Pick| F[Peak List]
-        E & F --> G[Start Tracking]
-        G --> H[Record Data]
-        H --> I[Summit Entry]
+    subgraph "Hike flow"
+        A[Location fix] --> B[Nearest peaks]
+        A2[No fix] --> F[All 53 by range]
+        B --> D[Tap a row]
+        F --> D
+        D --> G[Summited or attempted]
+        G --> I[Save and return Home]
     end
 ```
 
 **Key Features:**
-- GPS-based nearest mountain detection
-- Shows 10 nearest fourteeners
-- Manual peak selection option
-- Real-time location tracking
+- Nearest peaks when location is available
+- The full catalog, grouped by range, from the same screen
+- One save for a summit or an attempt
+- No live track in this version
 
-### 3. Add Bag Activity
+### 3. Log a past summit
 For manually adding past summit attempts.
 
 ```mermaid
@@ -125,14 +120,13 @@ stateDiagram-v2
 - Notes field for details
 - Form validation
 
-### 4. Register Activity
-Summit history viewer with chronological entries.
+### 4. Register
+Summit history in chronological order. A row opens the detail screen, which can delete the entry.
 
 ```mermaid
 graph TD
     subgraph "Register Display"
-        A[Database Query] --> B[Cursor Adapter]
-        B --> C[List View]
+        A[SummitRepository] --> C[Register list]
         C --> D[Entry Items]
 
         D --> E[Peak Name]
@@ -151,8 +145,8 @@ graph TD
 - Formatted date display
 - Mountain details per entry
 
-### 5. Settings Activity
-User preferences and emergency contact configuration.
+### 5. Settings
+The user name Home shows, and the emergency contact stored on this phone.
 
 ```mermaid
 graph LR
@@ -161,7 +155,6 @@ graph LR
         A --> C[ICE Info]
 
         B --> B1[User Name]
-        B --> B2[App Preferences]
 
         C --> C1[Contact Name]
         C --> C2[Contact Email]
@@ -170,10 +163,9 @@ graph LR
 ```
 
 **Key Features:**
-- Two-pane layout on tablets
-- General preferences
+- User name, read by Home
 - In Case of Emergency (ICE) contact info
-- Preference persistence
+- One preference screen, stored on this phone
 
 ## User Journey Scenarios
 
@@ -187,11 +179,11 @@ journey
       Navigate to Settings: 5: User
       Add ICE Info: 5: User
     section First Summit
-      Click Bag New Peak: 5: User
+      Start a hike: 5: User
       GPS Detects Location: 5: System
-      Select Mountain: 5: User
-      Complete Hike: 3: User
-      Save Entry: 5: User
+      Select a peak: 5: User
+      Mark summited or attempted: 5: User
+      Return Home: 5: User
     section Review
       View Updated Stats: 5: User
       Check Register: 5: User
@@ -204,7 +196,7 @@ journey
     title Adding Historical Summits
     section Navigate
       Open App: 5: User
-      Click Add Old Peak: 5: User
+      Log a past summit: 5: User
     section Data Entry
       Select Range: 5: User
       Choose Peak: 5: User
@@ -262,19 +254,17 @@ graph TD
 
 ## Performance Considerations
 
-- **GPS Updates**: Passive provider to conserve battery
-- **Database Operations**: Read operations on UI thread (to be improved)
-- **Image Handling**: Bitmap sampling to prevent OOM errors
-- **List Views**: ViewHolder pattern for smooth scrolling
-- **Location Services**: HandlerThread for background location updates
+- **Location**: Updates run on a background thread and stop when the hike screen is gone
+- **Database**: `SummitRepository` reads and writes off the main thread
+- **Image Handling**: Summit photos are sampled down before display
+- **Lists**: Register and Hike use a RecyclerView
 
-## Future UX Improvements
+## Later product work
 
-1. **Modern Navigation**: Bottom navigation or navigation drawer
-2. **Material Design**: Update to Material 3 components
-3. **Dark Mode**: System-wide dark theme support
-4. **Offline Maps**: Trail maps for offline use
-5. **Social Features**: Share summits, compare with friends
+1. **Live hike**: Start time, moving distance, and an end time
+2. **Offline maps**: A map of the route
+3. **Weather**: Conditions at the trailhead
+4. **Register filters**: Summited and attempted
+5. **Social features**: Share summits, compare with friends
 6. **Achievements**: Gamification elements
-7. **Weather Integration**: Current conditions at peaks
-8. **Trail Conditions**: Community-sourced updates
+7. **Trail conditions**: Community-sourced updates

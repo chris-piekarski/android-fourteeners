@@ -5,11 +5,10 @@ import android.app.TimePickerDialog
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.RadioGroup
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
@@ -22,58 +21,57 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.cpiekarski.fourteeners.R
 import com.cpiekarski.fourteeners.SummitRegister
+import com.cpiekarski.fourteeners.databinding.FragmentAddBinding
 import com.cpiekarski.fourteeners.ui.SummitViewModelFactory
-import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 import java.io.File
 
-class AddSummitFragment : Fragment(R.layout.fragment_add) {
+class AddSummitFragment : Fragment() {
+    private var _binding: FragmentAddBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: AddSummitViewModel by viewModels {
         SummitViewModelFactory(requireActivity().application as SummitRegister)
     }
     private var proofPath: String? = null
-    private var binding = false
+    private var updating = false
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) storePhoto(uri)
     }
 
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentAddBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val rangeSpinner = view.findViewById<Spinner>(R.id.range_spinner)
-        val peakSpinner = view.findViewById<Spinner>(R.id.peak_spinner)
-        val notes = view.findViewById<EditText>(R.id.notes)
-        val proof = view.findViewById<ImageView>(R.id.proof_image)
-        val dateButton = view.findViewById<MaterialButton>(R.id.pick_date)
-        val startButton = view.findViewById<MaterialButton>(R.id.pick_start)
-        val endButton = view.findViewById<MaterialButton>(R.id.pick_end)
-        val choice = view.findViewById<RadioGroup>(R.id.summit_choice)
-        dateButton.setOnClickListener { showDatePicker() }
-        startButton.setOnClickListener { showStartPicker() }
-        endButton.setOnClickListener { showEndPicker() }
-        view.findViewById<View>(R.id.add_photo).setOnClickListener {
+        binding.pickDate.setOnClickListener { showDatePicker() }
+        binding.pickStart.setOnClickListener { showStartPicker() }
+        binding.pickEnd.setOnClickListener { showEndPicker() }
+        binding.addPhoto.setOnClickListener {
             photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
-        view.findViewById<View>(R.id.cancel_add).setOnClickListener {
+        binding.cancelAdd.setOnClickListener {
             findNavController().popBackStack()
         }
-        view.findViewById<View>(R.id.save_add).setOnClickListener {
+        binding.saveAdd.setOnClickListener {
             viewModel.save(
-                rangeSpinner.selectedItem as? String,
-                peakSpinner.selectedItem as? String,
-                notes.text.toString(),
+                binding.rangeSpinner.selectedItem as? String,
+                binding.peakSpinner.selectedItem as? String,
+                binding.notes.text.toString(),
                 proofPath
             )
         }
-        choice.setOnCheckedChangeListener { _, checkedId ->
-            if (!binding) viewModel.setSummited(checkedId == R.id.choice_summited)
+        binding.summitChoice.setOnCheckedChangeListener { _, checkedId ->
+            if (!updating) viewModel.setSummited(checkedId == R.id.choice_summited)
         }
-        rangeSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        binding.rangeSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
                 parent: android.widget.AdapterView<*>?,
                 itemView: View?,
                 position: Int,
                 id: Long
             ) {
-                if (binding) return
+                if (updating) return
                 val range = parent?.getItemAtPosition(position) as? String ?: return
                 viewModel.selectRange(range)
             }
@@ -83,22 +81,23 @@ class AddSummitFragment : Fragment(R.layout.fragment_add) {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
-                    binding = true
-                    if (spinnerItems(rangeSpinner) != state.ranges) {
-                        rangeSpinner.adapter = adapter(state.ranges)
+                    if (_binding == null) return@collect
+                    updating = true
+                    if (spinnerItems(binding.rangeSpinner) != state.ranges) {
+                        binding.rangeSpinner.adapter = adapter(state.ranges)
                     }
-                    val selectedPeak = peakSpinner.selectedItem as? String
-                    if (spinnerItems(peakSpinner) != state.peaks) {
-                        peakSpinner.adapter = adapter(state.peaks)
+                    val selectedPeak = binding.peakSpinner.selectedItem as? String
+                    if (spinnerItems(binding.peakSpinner) != state.peaks) {
+                        binding.peakSpinner.adapter = adapter(state.peaks)
                         val index = state.peaks.indexOf(selectedPeak)
-                        if (index >= 0) peakSpinner.setSelection(index)
+                        if (index >= 0) binding.peakSpinner.setSelection(index)
                     }
-                    dateButton.text = state.dateText.ifEmpty { getString(R.string.choose_a_date) }
-                    startButton.text = getString(R.string.pick_start_label, state.startText.ifEmpty { getString(R.string.not_set) })
-                    endButton.text = getString(R.string.pick_end_label, state.endText.ifEmpty { getString(R.string.not_set) })
-                    choice.check(if (state.summited) R.id.choice_summited else R.id.choice_attempted)
-                    binding = false
-                    proof.visibility = if (proofPath == null) View.GONE else View.VISIBLE
+                    binding.pickDate.text = state.dateText.ifEmpty { getString(R.string.choose_a_date) }
+                    binding.pickStart.text = getString(R.string.pick_start_label, state.startText.ifEmpty { getString(R.string.not_set) })
+                    binding.pickEnd.text = getString(R.string.pick_end_label, state.endText.ifEmpty { getString(R.string.not_set) })
+                    binding.summitChoice.check(if (state.summited) R.id.choice_summited else R.id.choice_attempted)
+                    updating = false
+                    binding.proofImage.visibility = if (proofPath == null) View.GONE else View.VISIBLE
                 }
             }
         }
@@ -121,6 +120,11 @@ class AddSummitFragment : Fragment(R.layout.fragment_add) {
                 }
             }
         }
+    }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
     }
 
     private fun showDatePicker() {
@@ -163,10 +167,9 @@ class AddSummitFragment : Fragment(R.layout.fragment_add) {
             return
         }
         proofPath = dest.absolutePath
-        val image = view?.findViewById<ImageView>(R.id.proof_image) ?: return
         val options = BitmapFactory.Options().apply { inSampleSize = 4 }
-        image.setImageBitmap(BitmapFactory.decodeFile(dest.absolutePath, options))
-        image.visibility = View.VISIBLE
+        _binding?.proofImage?.setImageBitmap(BitmapFactory.decodeFile(dest.absolutePath, options))
+        _binding?.proofImage?.visibility = View.VISIBLE
     }
 
     private fun spinnerItems(spinner: Spinner): List<String> {

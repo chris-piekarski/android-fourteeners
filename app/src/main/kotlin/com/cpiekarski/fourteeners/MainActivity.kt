@@ -5,13 +5,15 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
+import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
-import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.cpiekarski.fourteeners.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var navController: NavController
     private val topLevelDestinations = setOf(
         R.id.homeFragment,
         R.id.hikeFragment,
@@ -20,17 +22,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        setSupportActionBar(toolbar)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
-        val navController = navHost.navController
-        bottomNav.setupWithNavController(navController)
+        navController = navHost.navController
+        binding.bottomNav.setupWithNavController(navController)
         setupActionBarWithNavController(navController)
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val topLevel = destination.id in topLevelDestinations
-            bottomNav.isVisible = topLevel
+            binding.bottomNav.isVisible = topLevel
             supportActionBar?.setDisplayHomeAsUpEnabled(!topLevel)
         }
     }
@@ -41,10 +42,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
         return when (item.itemId) {
             R.id.settingsFragment, R.id.leaveNoTraceFragment, R.id.aboutFragment -> {
-                navHost.navController.navigate(item.itemId)
+                navController.navigate(item.itemId)
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -52,7 +52,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
-        return navHost.navController.navigateUp() || super.onSupportNavigateUp()
+        return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }

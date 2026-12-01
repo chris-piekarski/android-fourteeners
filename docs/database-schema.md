@@ -160,8 +160,8 @@ graph LR
     subgraph "Mountain Data Structure"
         XML[mountain_data.xml] --> Parser[XML Parser]
         Parser --> TreeMap[TreeMap in Memory]
-        TreeMap --> Mountains[Mountains Singleton]
-        Mountains --> App[Application]
+        TreeMap --> Catalog[PeakCatalog]
+        Catalog --> App[Application]
     end
 ```
 
@@ -310,8 +310,8 @@ graph TD
         UI --> U1[Date pickers]
         UI --> U2[Spinners for selection]
 
-        Model --> M1[RegisterEntry.validate()]
-        Model --> M2[Mountain exists check]
+        Model --> M1[ViewModels require a known peak]
+        Model --> M2[Add also requires a date]
 
         DB --> D1[Column types]
         DB --> D2[NOT NULL constraints]

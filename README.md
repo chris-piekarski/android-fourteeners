@@ -3,7 +3,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple.svg)](https://kotlinlang.org)
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
+[![API](https://img.shields.io/badge/API-26%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=26)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-Mountaineer%20Style-orange)](CODE_OF_CONDUCT.md)
 
@@ -30,7 +30,7 @@ A modern Android application for tracking summit attempts on Colorado's fourteen
 
 - **Language**: Kotlin
 - **Target SDK**: Android API 36 (Android 16)
-- **Minimum SDK**: Android API 21 (Android 5.0)
+- **Minimum SDK**: Android API 26 (Android 8.0)
 - **Build System**: Gradle 8.13 with Android Gradle Plugin 8.13.2
 - **Architecture**: ViewModels over a Room-backed `SummitRepository` and a `PeakCatalog` loaded from XML
 

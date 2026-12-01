@@ -20,10 +20,10 @@ This project and everyone participating in it is governed by our [Code of Conduc
 
 ### Prerequisites
 
-- Android Studio Arctic Fox or newer
-- JDK 1.8 or higher
-- Android SDK with minimum API 21
-- Kotlin 1.8.22 or newer
+- Android Studio with Android Gradle Plugin 8.13
+- JDK 17
+- Android SDK 36, with a minimum of API 26
+- Kotlin 2.2.21
 - Git
 
 ### Setting up your development environment
@@ -85,8 +85,7 @@ Unsure where to begin? You can start by looking through these issues:
 
 ### Branching Strategy
 
-- `master` - Production-ready code
-- `develop` - Development branch
+- `master` - The branch the app is built from
 - `feature/*` - New features
 - `bugfix/*` - Bug fixes
 - `hotfix/*` - Urgent fixes for production
@@ -94,8 +93,8 @@ Unsure where to begin? You can start by looking through these issues:
 ### Creating a Feature Branch
 
 ```bash
-git checkout develop
-git pull upstream develop
+git checkout master
+git pull upstream master
 git checkout -b feature/your-feature-name
 ```
 
@@ -200,7 +199,7 @@ Fixes #456
 1. **Update your branch**:
    ```bash
    git fetch upstream
-   git rebase upstream/develop
+   git rebase upstream/master
    ```
 
 2. **Run tests**:

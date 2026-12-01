@@ -24,8 +24,9 @@ This directory contains GitHub-specific configuration files for the Android Four
 
 ### Dependabot (`dependabot.yml`)
 - **Gradle Dependencies**: Weekly updates on Mondays
+- **npm Dependencies**: Weekly updates on Mondays, for Commitlint and Husky
 - **GitHub Actions**: Monthly updates
-- **Target Branch**: `develop` for testing before merging to main
+- **Target Branch**: `master`, the repository default
 - **Auto-labels**: Adds appropriate labels for easy filtering
 
 ## Contribution Management
@@ -63,13 +64,13 @@ Add these badges to your main README if desired:
 ## Action Versions
 
 This configuration uses the latest stable versions of GitHub Actions:
-- `actions/checkout@v4`
-- `actions/setup-java@v4`
-- `actions/upload-artifact@v4`
+- `actions/checkout@v5`
+- `actions/setup-java@v5`
+- `actions/upload-artifact@v5`
 - `actions/cache@v4`
-- `gradle/wrapper-validation-action@v2`
-- `github/codeql-action/init@v3`
-- `github/codeql-action/analyze@v3`
+- `gradle/wrapper-validation-action@v3`
+- `github/codeql-action/init@v4`
+- `github/codeql-action/analyze@v4`
 - `reactivecircus/android-emulator-runner@v2`
 - `android-actions/setup-android@v3`
 
@@ -87,10 +88,10 @@ This configuration uses the latest stable versions of GitHub Actions:
 - Emulator optimizations added to reduce flakiness
 
 ### Dependabot Issues
-- Ensure `develop` branch exists if configured as target
+- Updates open against `master`
 - Check for conflicting dependencies that can't auto-merge
 - Review security alerts separately from version updates
 
 ### Upload Artifact Deprecation
-- We use `upload-artifact@v4` to avoid deprecation warnings
+- We use `upload-artifact@v5` to avoid deprecation warnings
 - Note that v4 has breaking changes from v3 (artifacts don't persist between workflow runs)

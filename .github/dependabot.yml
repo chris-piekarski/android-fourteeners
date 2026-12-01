@@ -11,7 +11,6 @@ updates:
       day: "monday"
       time: "04:00"
     open-pull-requests-limit: 10
-    target-branch: "develop"
     labels:
       - "dependencies"
       - "android"
@@ -34,6 +33,23 @@ updates:
       - "github-actions"
     commit-message:
       prefix: "ci"
+      include: "scope"
+    reviewers:
+      - "chris-piekarski"
+
+  # Commitlint and Husky
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "javascript"
+    commit-message:
+      prefix: "chore"
       include: "scope"
     reviewers:
       - "chris-piekarski"

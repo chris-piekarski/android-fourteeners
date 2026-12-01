@@ -2,17 +2,27 @@ package com.cpiekarski.fourteeners.ui.info
 
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.cpiekarski.fourteeners.BuildConfig
 import com.cpiekarski.fourteeners.R
+import com.cpiekarski.fourteeners.databinding.FragmentTextPageBinding
 
-class AboutFragment : Fragment(R.layout.fragment_text_page) {
+class AboutFragment : Fragment() {
+    private var _binding: FragmentTextPageBinding? = null
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentTextPageBinding.inflate(inflater, container, false)
+        return _binding!!.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val body = view.findViewById<LinearLayout>(R.id.page_body)
+        val body = _binding!!.pageBody
         body.addView(ImageView(requireContext()).apply {
             setImageResource(R.drawable.gnu_logo)
             adjustViewBounds = true
@@ -27,6 +37,11 @@ class AboutFragment : Fragment(R.layout.fragment_text_page) {
             body.addView(paragraph(getString(resId)))
         }
         body.addView(paragraph(getString(R.string.version_name, BuildConfig.VERSION_NAME)))
+    }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
     }
 
     private fun paragraph(value: String): TextView {

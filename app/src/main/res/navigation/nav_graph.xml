@@ -15,7 +15,11 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.cpiekarski.fourteeners.ui.register.RegisterFragment"
-        android:label="@string/nav_register" />
+        android:label="@string/nav_register">
+        <action
+            android:id="@+id/action_registerFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
     <fragment
         android:id="@+id/addSummitFragment"
         android:name="com.cpiekarski.fourteeners.ui.add.AddSummitFragment"

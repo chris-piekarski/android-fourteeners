@@ -10,23 +10,23 @@ Each screen has a historical **as-built** note from before this redesign and the
 
 ## Layout system
 
-Apply this to every target screen. The current XML does not follow it.
+The screens follow these rules.
 
-| Token | Value | Why |
-| --- | --- | --- |
-| Screen padding | 16dp | Current screens use 25dp and then fight it with a 100dp top margin on Home |
-| Grid | 4dp | Spacing only on 4, 8, 12, 16, 24 |
-| Touch target | 48dp minimum | List rows are 25dp tall with 20dp type, so the label is clipped and the row is hard to hit |
-| Type | sp, never dp | Every current `textSize` is dp, so it ignores the user's font scale |
-| Body | 16sp | Leave No Trace and License are 12dp |
-| Title | 22sp | Home stats are 18–20dp, black, on the map |
-| Color on type | `colorOnSurface` | Home paints `#000000` on `drawable/longs`, an olive topo map. Contour lines eat the words |
-| Map | 160dp header, or a card | The topo is the only strong visual asset. It is a header, not a wallpaper under text |
-| Surfaces | Material 3 light and dark | Theme is `Theme.Holo.Light.DarkActionBar` (`values-v14/styles.xml`) |
-| Empty states | One sentence and one action | Register is a blank paper texture. Help is a blank window |
-| Navigation | Bottom bar: Home, Hike, Register | Primary actions are three full-width buttons plus an overflow menu |
+| Token | Value |
+| --- | --- |
+| Screen padding | 16dp |
+| Grid | 4dp steps: 4, 8, 12, 16, 24 |
+| Touch target | 48dp minimum |
+| Type | sp |
+| Body | 16sp |
+| Title | 22sp |
+| Color on type | `colorOnSurface` |
+| Map | 160dp header |
+| Surfaces | Material 3 light and dark, `Theme.Material3.DayNight.NoActionBar` |
+| Empty states | One sentence and one action |
+| Navigation | Bottom bar: Home, Hike, Register |
 
-Strings that a person sees belong in `strings.xml`. Home builds "Bagged 0/53 14ers" in Kotlin. Add Peak hardcodes "Pick date", "Not set", "Proof", "Cancel", and "Add" in the layout.
+Strings that a person sees live in `strings.xml`.
 
 ## Information architecture
 
@@ -60,7 +60,7 @@ flowchart LR
     hiker --> uc6[Read Leave No Trace]
 ```
 
-Only "see progress" and "read Leave No Trace" work today, and progress stays at 0 because nothing in the UI inserts a row. The register table, `RegisterEntry.createEntry()`, and the 53-peak catalog already work and are covered by unit tests.
+Hike and Add both save through `SummitRepository`, and Home reloads progress when it resumes. Seeing progress, logging a summit from the field or from memory, reading the register, storing an emergency contact, and reading Leave No Trace all work. The 53-peak catalog is covered by unit tests.
 
 ## Navigation
 
@@ -183,7 +183,7 @@ Tap a row. Bottom sheet, not a new activity:
 └──────────────────────────────┘
 ```
 
-Save writes one `RegisterEntry`: mountain, summit flag 1 or 0, start time now, peak elevation from the catalog, and lat/lon when a fix exists. Then return to Home so the progress line updates. That is the whole hike flow for this version. A live track, distance, and a moving map are later work. The sheet is the product.
+Save writes one row through `SummitRepository`: the peak, summit flag 1 or 0, start time now, elevation from the catalog, and lat/lon when a fix exists. Then return to Home so the progress line updates. That is the whole hike flow for this version. A live track, distance, and a moving map are later work. The sheet is the product.
 
 "Choose from all 53" opens the same list grouped by range. That replaces Manual Pick.
 
@@ -221,9 +221,9 @@ Save writes one `RegisterEntry`: mountain, summit flag 1 or 0, start time now, p
 └──────────────────────────────┘
 ```
 
-Range options come from `Mountains.getRanges()`. Peak options come from `getNamesInRange()`. Changing range resets the peak. Date and times use the platform pickers and write through `RegisterDate`. Save is enabled only when range, peak, and date are set. Start and end may stay empty. Photo uses the system photo picker and is copied into app storage. Do not request `READ_MEDIA_IMAGES` for this.
+Range options come from `PeakCatalog.ranges()`. Peak options come from `namesInRange()`. Changing range resets the peak. Date and times use the platform pickers and write through `RegisterDate`. Start and end may stay empty. Photo uses the system photo picker and is copied into app storage. Do not request `READ_MEDIA_IMAGES` for this.
 
-Validation message sits under the first empty required field: "Choose a peak" or "Choose a date". Save calls `RegisterEntry.createEntry()` and finishes. Home's `onResume` already reloads the stats.
+A missing peak or date shows "Choose a peak" or "Choose a date". Save writes through `SummitRepository` and returns home, which reloads the stats.
 
 ## Screen 4 — Register
 
@@ -284,7 +284,7 @@ Tap a row for detail.
 └──────────────────────────────┘
 ```
 
-Delete asks for confirmation, calls `RegisterEntry.deleteEntry()`, and pops back. Sort stays chronological. A filter chip row (All / Summited / Attempted) can wait.
+Delete asks for confirmation, calls `SummitRepository.delete`, and pops back to the register. Sort stays chronological. A filter chip row (All / Summited / Attempted) can wait.
 
 ## Screen 5 — Settings
 

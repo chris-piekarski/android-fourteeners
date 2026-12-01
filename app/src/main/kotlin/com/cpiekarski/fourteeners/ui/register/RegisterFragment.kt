@@ -4,8 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -17,37 +15,41 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cpiekarski.fourteeners.R
 import com.cpiekarski.fourteeners.SummitRegister
 import com.cpiekarski.fourteeners.data.SummitRecord
+import com.cpiekarski.fourteeners.databinding.FragmentRegisterBinding
+import com.cpiekarski.fourteeners.databinding.ItemRegisterBinding
 import com.cpiekarski.fourteeners.ui.SummitDates
 import com.cpiekarski.fourteeners.ui.SummitViewModelFactory
 import kotlinx.coroutines.launch
 
-class RegisterFragment : Fragment(R.layout.fragment_register) {
+class RegisterFragment : Fragment() {
+    private var _binding: FragmentRegisterBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: RegisterViewModel by viewModels {
         SummitViewModelFactory(requireActivity().application as SummitRegister)
     }
 
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentRegisterBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val content = view.findViewById<View>(R.id.register_content)
-        val empty = view.findViewById<View>(R.id.register_empty)
-        val count = view.findViewById<TextView>(R.id.register_count)
-        val list = view.findViewById<RecyclerView>(R.id.register_list)
-        list.layoutManager = LinearLayoutManager(requireContext())
-        view.findViewById<View>(R.id.empty_log).setOnClickListener {
+        binding.registerList.layoutManager = LinearLayoutManager(requireContext())
+        binding.emptyLog.setOnClickListener {
             findNavController().navigate(R.id.addSummitFragment)
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.records.collect { records ->
-                    if (records == null) return@collect
+                    if (records == null || _binding == null) return@collect
                     val emptyRegister = records.isEmpty()
-                    empty.visibility = if (emptyRegister) View.VISIBLE else View.GONE
-                    content.visibility = if (emptyRegister) View.GONE else View.VISIBLE
+                    binding.registerEmpty.visibility = if (emptyRegister) View.VISIBLE else View.GONE
+                    binding.registerContent.visibility = if (emptyRegister) View.GONE else View.VISIBLE
                     val summited = records.count { it.summited }
-                    count.text = getString(R.string.register_count, summited)
-                    list.adapter = RecordAdapter(records) { record ->
+                    binding.registerCount.text = getString(R.string.register_count, summited)
+                    binding.registerList.adapter = RecordAdapter(records) { record ->
                         findNavController().navigate(
-                            R.id.detailFragment,
-                            bundleOf("recordId" to record.id)
+                            RegisterFragmentDirections.actionRegisterFragmentToDetailFragment(record.id)
                         )
                     }
                 }
@@ -60,37 +62,38 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         viewModel.refresh()
     }
 
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
+    }
+
     private class RecordAdapter(
         private val records: List<SummitRecord>,
         private val onClick: (SummitRecord) -> Unit
     ) : RecyclerView.Adapter<RecordAdapter.Holder>() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_register, parent, false)
-            return Holder(view)
+            val binding = ItemRegisterBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            return Holder(binding)
         }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val record = records[position]
-            val context = holder.itemView.context
-            holder.name.text = record.name
-            holder.elevation.text = context.getString(
+            val context = holder.binding.root.context
+            holder.binding.rowName.text = record.name
+            holder.binding.rowElevation.text = context.getString(
                 R.string.detail_elevation,
                 SummitDates.feet(record.elevationFeet)
             )
             val date = SummitDates.day(record.startTime)
-            holder.status.text = context.getString(
+            holder.binding.rowStatus.text = context.getString(
                 if (record.summited) R.string.row_summited else R.string.row_attempted,
                 date
             )
-            holder.itemView.setOnClickListener { onClick(record) }
+            holder.binding.root.setOnClickListener { onClick(record) }
         }
 
         override fun getItemCount(): Int = records.size
 
-        class Holder(view: View) : RecyclerView.ViewHolder(view) {
-            val name: TextView = view.findViewById(R.id.row_name)
-            val elevation: TextView = view.findViewById(R.id.row_elevation)
-            val status: TextView = view.findViewById(R.id.row_status)
-        }
+        class Holder(val binding: ItemRegisterBinding) : RecyclerView.ViewHolder(binding.root)
     }
 }
