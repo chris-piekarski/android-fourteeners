@@ -23,6 +23,15 @@
             android:layout_marginTop="4dp"
             android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/open_map"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/open_map" />
+
         <TextView
             android:id="@+id/peak_saved"
             android:layout_width="match_parent"

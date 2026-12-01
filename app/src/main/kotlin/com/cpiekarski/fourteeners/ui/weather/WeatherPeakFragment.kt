@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.cpiekarski.fourteeners.R
 import com.cpiekarski.fourteeners.SummitRegister
 import com.cpiekarski.fourteeners.data.weather.WeatherRules
@@ -88,6 +89,11 @@ class WeatherPeakFragment : Fragment() {
     }
 
     private fun render(state: WeatherPeakViewModel.State) {
+        binding.openMap.setOnClickListener {
+            findNavController().navigate(
+                WeatherPeakFragmentDirections.actionWeatherPeakFragmentToMapFragment(state.name)
+            )
+        }
         binding.peakTitle.text = state.name
         binding.peakElevation.text = getString(
             R.string.weather_summit_elevation,

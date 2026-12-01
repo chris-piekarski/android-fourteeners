@@ -59,6 +59,10 @@ class HikeFragment : Fragment() {
             )
         }
         binding.chooseAll.setOnClickListener { viewModel.toggleCatalog() }
+        binding.openMap.setOnClickListener {
+            val name = viewModel.state.value.peaks.firstOrNull()?.mountain?.getName()
+            findNavController().navigate(HikeFragmentDirections.actionHikeFragmentToMapFragment(name))
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
@@ -160,6 +164,10 @@ class HikeFragment : Fragment() {
         sheet.sheetAttempted.setOnClickListener {
             viewModel.save(mountain, false)
             dialog.dismiss()
+        }
+        sheet.sheetMap.setOnClickListener {
+            dialog.dismiss()
+            findNavController().navigate(HikeFragmentDirections.actionHikeFragmentToMapFragment(mountain.getName()))
         }
         sheet.sheetCancel.setOnClickListener { dialog.dismiss() }
         dialog.setContentView(sheet.root)

@@ -2,6 +2,7 @@ package com.cpiekarski.fourteeners
 
 import android.app.Application
 import com.cpiekarski.fourteeners.data.AppContainer
+import org.maplibre.android.MapLibre
 
 /**
  * Process-wide access to the summit catalog, register, and location feeds.
@@ -10,6 +11,11 @@ import com.cpiekarski.fourteeners.data.AppContainer
  */
 class SummitRegister : Application() {
     val container: AppContainer by lazy { AppContainer(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        MapLibre.getInstance(this)
+    }
 
     fun getDefaultTracker(): Any? = null
 }

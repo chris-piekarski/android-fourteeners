@@ -75,6 +75,14 @@
     <string name="pick_end_label">End %1$s</string>
     <string name="version_name">Version %1$s</string>
     <string name="nav_weather">Weather</string>
+    <string name="nav_map">Map</string>
+    <string name="open_map">Map</string>
+    <string name="map_overview">Overview topo. A closer map of this range downloads when this phone has service.</string>
+    <string name="map_range_ready">%1$s topo, saved on this phone.</string>
+    <string name="map_saving">Saving the %1$s topo · %2$d of %3$d</string>
+    <string name="map_credit">U.S. Geological Survey, National Geospatial Program</string>
+    <string name="open_google_maps">Google Maps</string>
+    <string name="open_alltrails">AllTrails</string>
     <string name="weather_saved_at">Saved at %1$s</string>
     <string name="weather_too_old">Too old to trust for afternoon storms. Saved at %1$s</string>
     <string name="weather_empty">No forecast saved for the %1$s. It downloads when this phone has service.</string>

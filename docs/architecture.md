@@ -58,4 +58,6 @@ Screens use `PeakCatalog` from the app container. Home reads the settings user n
 
 Weather is a bottom-bar destination. `WeatherRepository` reads the Room cache. `WeatherSync` is the only writer, and it runs when a connection exists: the nearby range first, then the other ranges. A watch the hiker arms for the day keeps a foreground check alive and posts lightning, alert, and forecast-change notifications from that cache. The screen layout for it is in [weather.md](weather.md).
 
+The map screen reads a USGS topo MBTiles file with MapLibre. `app/src/main/assets/maps/fourteeners-overview.mbtiles` is always copied onto the phone and used until a closer file for that range has been saved. Hike and a peak’s weather page open the map. Google Maps and AllTrails open from that screen for the selected peak. The route line waits on a hike that stores its points.
+
 The build targets Android API 36 with Gradle 8.13, Android Gradle Plugin 8.13.2, and Kotlin 2.2.21. Screen layout is in [wireframes.md](wireframes.md). The table is described in [database-schema.md](database-schema.md).

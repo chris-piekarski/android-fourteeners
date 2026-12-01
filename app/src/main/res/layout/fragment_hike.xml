@@ -36,6 +36,15 @@
         android:layout_weight="1" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/open_map"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="48dp"
+        android:text="@string/open_map" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/choose_all"
         style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
