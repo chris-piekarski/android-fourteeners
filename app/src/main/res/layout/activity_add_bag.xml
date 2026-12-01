@@ -173,13 +173,23 @@
 		android:hint="Add notes here..."
 		android:ems="10">
     </EditText>
-    
+
+    <CheckBox
+        android:id="@+id/summited"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/notes"
+        android:layout_marginTop="8dp"
+        android:checked="true"
+        android:text="@string/summited"
+        android:textSize="18sp" />
+
     <Button
         android:id="@+id/get_proof"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_below="@id/notes"
+        android:layout_below="@id/summited"
         android:onClick="sendGetProofIntent"
         android:text="Proof" />
     

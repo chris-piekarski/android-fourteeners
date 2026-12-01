@@ -5,7 +5,11 @@ Welcome to the comprehensive documentation for the Android Fourteeners app. This
 ## 📚 Documentation Index
 
 ### User Experience
-- **[User Experience & Navigation](user-experience.md)** - Complete user journey, screen flows, and feature documentation
+- **[Screen wireframes](wireframes.md)** - As-built screens and the target layouts to design from
+  - Layout system (type, spacing, color, navigation)
+  - Use-case and navigation diagrams
+  - One frame per screen
+- **[User Experience & Navigation](user-experience.md)** - Intended user journey and screen flows
   - Navigation flow diagrams
   - Screen features and interactions
   - User journey scenarios
@@ -133,8 +137,8 @@ When making changes to the codebase:
 4. Explore [User Experience](user-experience.md)
 
 ### For UI/UX Designers
-1. Begin with [User Experience](user-experience.md)
-2. Review navigation flows and screen features
+1. Begin with [Screen wireframes](wireframes.md)
+2. Review [User Experience](user-experience.md) for the intended journey
 3. Check accessibility features section
 4. Understand current limitations and future improvements
 

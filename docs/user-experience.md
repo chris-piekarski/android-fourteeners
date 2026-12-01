@@ -1,5 +1,7 @@
 # User Experience Documentation
 
+The flows below are the intended product. Several of them are not wired up: Add Peak does not save, Hike does not record a summit, and Help has no layout. For the screens as they are, and for the frames to design against, use [Screen wireframes](wireframes.md).
+
 ## Navigation Flow
 
 The following diagram shows the screen navigation flow and user journey through the Android Fourteeners app:

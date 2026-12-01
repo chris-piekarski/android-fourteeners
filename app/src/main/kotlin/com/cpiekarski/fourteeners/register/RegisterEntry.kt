@@ -233,6 +233,16 @@ class RegisterEntry(private val context: Context, entryId: Int = -1) {
         this.distance = distance
     }
 
+    fun setPeekElevation(feet: Int) {
+        peekElevation = feet
+    }
+
+    fun setStartLocation(latitude: Double, longitude: Double, accuracyMeters: Int) {
+        startLatLoc = latitude
+        startLongLoc = longitude
+        startLocAccuracy = accuracyMeters
+    }
+
     fun getStartTime(): String? = startTime
     fun getEndTime(): String? = endTime
     fun getNotes(): String? = notes

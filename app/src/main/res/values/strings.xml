@@ -18,6 +18,20 @@
     <string name="leave_no_trace">Leave No Trace</string>
     <string name="pick_manual">Manual Pick</string>
     <string name="pick_a_mountain">Given your location, these are the closest 14ers</string>
+    <string name="pick_a_mountain_no_permission">Location is off. This list is A to Z, not distance.</string>
+    <string name="pick_a_mountain_no_fix">No location fix yet. This list is A to Z, not distance.</string>
+    <string name="pick_all_mountains">All 53 fourteeners</string>
+    <string name="choose_from_all">Choose from all 53</string>
+    <string name="show_nearest">Show nearest</string>
+    <string name="summited">Summited</string>
+    <string name="attempted">Attempted</string>
+    <string name="hike_confirm_details">%1$d ft · %2$s</string>
+    <string name="saved_summit">Saved %1$s</string>
+    <string name="saved_attempt">Saved an attempt on %1$s</string>
+    <string name="save_failed">Could not save this peak</string>
+    <string name="choose_a_date">Choose a date</string>
+    <string name="choose_a_peak">Choose a peak</string>
+    <string name="photo_not_yet">Photo proof is not saved yet</string>
 
     <!-- Leave no trace strings -->
     <string name="lnt_copyright">All information and content in the following works are copyrighted:  Leave No Trace Skills and Ethics Series, All Leave No Trace Informational Brochures, Handbooks, PEAK and PEAK-Teen, 101 Ways to Teach Leave No Trace, Training Manuals, Master Educator Handbook and other publications. Please contact the Leave No Trace Center for Outdoor Ethics if you are interested in using a portion of these texts. - See more at: https://lnt.org/about/use-logo-seven-principles-and-more#sthash.ekjUo7TE.dpuf</string>

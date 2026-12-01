@@ -1,5 +1,7 @@
 # UML Class Diagrams
 
+The data classes match the code. `Register`, `RegisterEntry`, `RegisterHelper`, `Mountains`, and `DeviceLocation` are implemented and covered by unit tests. The activity classes exist, but several methods drawn here are empty: `AddBagActivity.addAddPeak`, the date and time pickers, photo capture, and `HikeActivity.manualPick`. Screen layout and the target navigation are in [wireframes.md](wireframes.md).
+
 ## Core Classes Overview
 
 ```mermaid
