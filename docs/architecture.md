@@ -56,4 +56,6 @@ A summit flag of 1 counts toward the 53. An attempt is stored with flag 0 and do
 
 Screens use `PeakCatalog` from the app container. Home reads the settings user name from preferences when it resumes.
 
+Weather is a bottom-bar destination. `WeatherRepository` reads the Room cache. `WeatherSync` is the only writer, and it runs when a connection exists: the nearby range first, then the other ranges. A watch the hiker arms for the day keeps a foreground check alive and posts lightning, alert, and forecast-change notifications from that cache. The screen layout for it is in [weather.md](weather.md).
+
 The build targets Android API 36 with Gradle 8.13, Android Gradle Plugin 8.13.2, and Kotlin 2.2.21. Screen layout is in [wireframes.md](wireframes.md). The table is described in [database-schema.md](database-schema.md).

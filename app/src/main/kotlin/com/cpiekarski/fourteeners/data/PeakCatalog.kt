@@ -7,6 +7,8 @@ import com.cpiekarski.fourteeners.R
 import com.cpiekarski.fourteeners.utils.Mountain
 import com.cpiekarski.fourteeners.utils.SRLOG
 import java.util.TreeMap
+import kotlin.math.cos
+import kotlin.math.max
 
 /**
  * Official Colorado fourteeners loaded from mountain_data.xml.
@@ -36,6 +38,32 @@ class PeakCatalog(context: Context) {
     }
 
     fun all(): List<Mountain> = mountains.values.toList()
+
+    fun peaksInRange(range: String): List<Mountain> {
+        return namesInRange(range).orEmpty().mapNotNull { peak(it) }
+    }
+
+    /**
+     * Box around the summits in [range], expanded by [marginKm]. Radar and lightning use this.
+     */
+    fun rangeBox(range: String, marginKm: Double = RANGE_MARGIN_KM): RangeBox? {
+        val peaks = peaksInRange(range)
+        if (peaks.isEmpty()) return null
+        val lats = peaks.map { it.getLatitude() }
+        val lons = peaks.map { it.getLongitude() }
+        val midLat = lats.average()
+        val latMargin = marginKm / KM_PER_DEGREE
+        val lonScale = max(0.2, cos(Math.toRadians(midLat)))
+        val lonMargin = marginKm / (KM_PER_DEGREE * lonScale)
+        return RangeBox(
+            west = lons.min() - lonMargin,
+            south = lats.min() - latMargin,
+            east = lons.max() + lonMargin,
+            north = lats.max() + latMargin,
+            centerLat = midLat,
+            centerLon = lons.average()
+        )
+    }
 
     /**
      * Nearest official peaks. With no fix, the first [limit] names in alphabetical order.
@@ -108,5 +136,16 @@ class PeakCatalog(context: Context) {
 
     companion object {
         private const val TAG = "PeakCatalog"
+        const val RANGE_MARGIN_KM = 25.0
+        private const val KM_PER_DEGREE = 111.0
     }
 }
+
+data class RangeBox(
+    val west: Double,
+    val south: Double,
+    val east: Double,
+    val north: Double,
+    val centerLat: Double,
+    val centerLon: Double
+)

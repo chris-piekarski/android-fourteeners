@@ -18,6 +18,14 @@
         android:layout_marginTop="4dp"
         android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
 
+    <TextView
+        android:id="@+id/sheet_weather"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.Fourteeners.Body"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

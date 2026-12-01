@@ -20,8 +20,12 @@ import com.cpiekarski.fourteeners.SummitRegister
 import com.cpiekarski.fourteeners.databinding.FragmentHikeBinding
 import com.cpiekarski.fourteeners.databinding.ItemPeakBinding
 import com.cpiekarski.fourteeners.databinding.SheetSummitBinding
+import com.cpiekarski.fourteeners.data.weather.HikeWeather
 import com.cpiekarski.fourteeners.ui.SummitDates
 import com.cpiekarski.fourteeners.ui.SummitViewModelFactory
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import com.cpiekarski.fourteeners.utils.Mountain
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
@@ -130,6 +134,25 @@ class HikeFragment : Fragment() {
             mountain.getRange(),
             SummitDates.feet(mountain.getElevation())
         )
+        viewLifecycleOwner.lifecycleScope.launch {
+            val weather = viewModel.hikeWeather(mountain.getName())
+            if (_binding == null) return@launch
+            sheet.sheetWeather.text = when (weather) {
+                is HikeWeather.Turnaround -> getString(
+                    R.string.hike_weather_turnaround,
+                    DateTimeFormatter.ofPattern("h:mm a").format(
+                        Instant.ofEpochMilli(weather.timeMillis).atZone(ZoneId.systemDefault())
+                    )
+                )
+                is HikeWeather.StrikeNearby -> getString(
+                    R.string.hike_weather_strike,
+                    weather.kilometers,
+                    weather.ageMinutes
+                )
+                HikeWeather.None -> ""
+            }
+            sheet.sheetWeather.visibility = if (sheet.sheetWeather.text.isNullOrBlank()) View.GONE else View.VISIBLE
+        }
         sheet.sheetSummited.setOnClickListener {
             viewModel.save(mountain, true)
             dialog.dismiss()

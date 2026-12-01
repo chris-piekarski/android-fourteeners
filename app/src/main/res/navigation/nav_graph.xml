@@ -13,6 +13,22 @@
         android:name="com.cpiekarski.fourteeners.ui.hike.HikeFragment"
         android:label="@string/nav_hike" />
     <fragment
+        android:id="@+id/weatherFragment"
+        android:name="com.cpiekarski.fourteeners.ui.weather.WeatherFragment"
+        android:label="@string/nav_weather">
+        <action
+            android:id="@+id/action_weatherFragment_to_weatherPeakFragment"
+            app:destination="@id/weatherPeakFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/weatherPeakFragment"
+        android:name="com.cpiekarski.fourteeners.ui.weather.WeatherPeakFragment"
+        android:label="@string/nav_weather">
+        <argument
+            android:name="peakName"
+            app:argType="string" />
+    </fragment>
+    <fragment
         android:id="@+id/registerFragment"
         android:name="com.cpiekarski.fourteeners.ui.register.RegisterFragment"
         android:label="@string/nav_register">

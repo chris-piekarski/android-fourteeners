@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="104dp"
+    android:layout_height="172dp"
+    android:layout_marginEnd="8dp"
+    android:background="@drawable/bg_weather_tile"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/hour_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/pine"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/hour_temp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/pine"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/hour_wind"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/pine"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/hour_precip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/pine"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/hour_sky"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/pine"
+        android:textSize="14sp" />
+</LinearLayout>

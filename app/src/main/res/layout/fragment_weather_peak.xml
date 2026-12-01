@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/peak_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Title" />
+
+        <TextView
+            android:id="@+id/peak_elevation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+
+        <TextView
+            android:id="@+id/peak_saved"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+
+        <TextView
+            android:id="@+id/peak_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/hourly_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/weather_hourly"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Title" />
+
+        <HorizontalScrollView
+            android:id="@+id/hourly_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-16dp"
+            android:layout_marginEnd="-16dp"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/hourly_rows"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/daily_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/weather_outlook"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Title" />
+
+        <LinearLayout
+            android:id="@+id/daily_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/radar_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/weather_radar"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Title" />
+
+        <TextView
+            android:id="@+id/radar_caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+
+        <ImageView
+            android:id="@+id/radar_image"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/weather_radar"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/radar_credit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/weather_radar_credit"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+
+        <TextView
+            android:id="@+id/lightning_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/weather_lightning"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Title" />
+
+        <TextView
+            android:id="@+id/lightning_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+
+        <LinearLayout
+            android:id="@+id/lightning_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/lightning_credit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/weather_lightning_credit"
+            android:textAppearance="@style/TextAppearance.Fourteeners.Body" />
+    </LinearLayout>
+</ScrollView>

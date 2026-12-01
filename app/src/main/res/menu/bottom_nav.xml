@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_nav_hike"
         android:title="@string/nav_hike" />
     <item
+        android:id="@+id/weatherFragment"
+        android:icon="@drawable/ic_nav_weather"
+        android:title="@string/nav_weather" />
+    <item
         android:id="@+id/registerFragment"
         android:icon="@drawable/ic_nav_register"
         android:title="@string/nav_register" />

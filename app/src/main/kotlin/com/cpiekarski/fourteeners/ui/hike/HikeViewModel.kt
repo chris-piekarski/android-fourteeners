@@ -7,6 +7,7 @@ import com.cpiekarski.fourteeners.data.PeakCatalog
 import com.cpiekarski.fourteeners.data.SummitDraft
 import com.cpiekarski.fourteeners.data.SummitRepository
 import android.location.Location
+import com.cpiekarski.fourteeners.data.weather.HikeWeather
 import com.cpiekarski.fourteeners.utils.Mountain
 import com.cpiekarski.fourteeners.utils.RegisterDate
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -20,7 +21,8 @@ import kotlinx.coroutines.launch
 class HikeViewModel(
     private val catalog: PeakCatalog,
     private val repository: SummitRepository,
-    private val location: HikeLocation
+    private val location: HikeLocation,
+    private val readWeather: suspend (String) -> HikeWeather = { HikeWeather.None }
 ) : ViewModel() {
     enum class Header {
         NEAREST,
@@ -68,6 +70,8 @@ class HikeViewModel(
         showingAll = !showingAll
         refresh()
     }
+
+    suspend fun hikeWeather(name: String): HikeWeather = readWeather(name)
 
     fun save(peak: Mountain, summited: Boolean) {
         viewModelScope.launch {

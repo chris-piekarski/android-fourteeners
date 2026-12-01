@@ -2,7 +2,7 @@
 
 ## Overview
 
-The app stores summits in a local SQLite file named `summit_register`. Room (`AppDatabase`, version 2) is what `SummitRepository` opens. Databases created by the old `RegisterHelper` are version 1 and use the same `register` table. `AppDatabase.MIGRATION_1_2` keeps those rows. A `summit` value of 1 counts toward the 53. A value of 0 is an attempt and does not.
+The app stores summits in a local SQLite file named `summit_register`. Room (`AppDatabase`, version 3) is what `SummitRepository` opens. Databases created by the old `RegisterHelper` are version 1 and use the same `register` table. `AppDatabase.MIGRATION_1_2` keeps those rows, and `MIGRATION_2_3` adds the weather tables without changing `register`. A `summit` value of 1 counts toward the 53. A value of 0 is an attempt and does not.
 
 The version-1 table was created by the original SQLite helper. New writes from the screens go through Room.
 

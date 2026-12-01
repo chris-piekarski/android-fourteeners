@@ -1,5 +1,6 @@
 package com.cpiekarski.fourteeners
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -17,6 +18,7 @@ class MainActivity : AppCompatActivity() {
     private val topLevelDestinations = setOf(
         R.id.homeFragment,
         R.id.hikeFragment,
+        R.id.weatherFragment,
         R.id.registerFragment
     )
 
@@ -34,6 +36,19 @@ class MainActivity : AppCompatActivity() {
             binding.bottomNav.isVisible = topLevel
             supportActionBar?.setDisplayHomeAsUpEnabled(!topLevel)
         }
+        openWeatherIfAsked(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        openWeatherIfAsked(intent)
+    }
+
+    private fun openWeatherIfAsked(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_WEATHER, false) != true) return
+        intent.removeExtra(EXTRA_OPEN_WEATHER)
+        navController.navigate(R.id.weatherFragment)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -53,5 +68,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp() || super.onSupportNavigateUp()
+    }
+
+    companion object {
+        const val EXTRA_OPEN_WEATHER = "open_weather"
     }
 }
